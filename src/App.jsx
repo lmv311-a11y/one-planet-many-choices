@@ -1,7 +1,10 @@
 
-import Header from './components/Header'
 import './App.css'
+import Header from './components/Header'
 import Footer from './components/Footer'
+import Home from './components/Home'
+
+
 
 function App() {
   
@@ -11,7 +14,7 @@ function App() {
       
       <Header/>
       <main className="main-content">
-          <h1> Hello, LaunchCode</h1>
+       <Home/>
       </main>
       
       <Footer/>
