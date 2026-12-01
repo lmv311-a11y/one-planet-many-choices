@@ -1,5 +1,6 @@
 import earthImage from '../assets/images/home-image.png';
 import {useState} from 'react';
+import { useNavigate } from 'react-router';
 
 const Home = () => {
 
@@ -17,16 +18,21 @@ const Home = () => {
 
         if(isNameValid(name)=== false){
               
-            return  `This is too short for a name. Please enter at least two characters`
+            setValidationMessage( `This is too short for a name. Please enter at least two characters`)
 
         }else {
-            //TODO: Replace this message with React router to navigate to story page  
-            return `start story ${name.trim()}`  
             
-        
+            setValidationMessage("")
+            handleClick()
+                 
         }
     }   
     
+    const navigate = useNavigate();
+    function handleClick(){
+        navigate("/story")
+
+    }
    
     return (
         
@@ -45,7 +51,7 @@ const Home = () => {
                 value = {readerName}
                 onChange ={(event)=> setReaderName(event.target.value)}
             />
-            <button onClick={() =>setValidationMessage(startStory(readerName))}>Start Story</button>
+            <button onClick={() =>startStory(readerName)}>Start Story</button>
             <p>{validationMessage} </p>
             
             <img src={earthImage} alt = "Planet Earth surrounded by nature"/>
