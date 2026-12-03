@@ -56,9 +56,12 @@ const Story = () => {
         <div className = "forest-container" >
            <img className= "forest-image" src = {images[currentImageIndex]} alt = "Story illustration"/>
            <img className= "owl-image" src= {animalDetails[0].image} alt = "owl image" onClick={()=> getAnimalInfo( animalDetails[0] )}/>
+           <img className= "raccoon-image" src= {animalDetails[1].image} alt = "raccoon image" onClick={()=> getAnimalInfo( animalDetails[1] )}/>
+           <img className= "squirrel-image" src= {animalDetails[2].image} alt = "squirrel image" onClick={()=> getAnimalInfo( animalDetails[2] )}/>
            
         </div>   
         {selectedAnimal !== null && <Animal name = {selectedAnimal.name} image = {selectedAnimal.image} description = {selectedAnimal.description} onClose = {closingCard}/>} 
+       
        
         
         <button onClick={()=> goToPreviousImage(currentImageIndex)} disabled = {isFirstImage} >Previous</button>
