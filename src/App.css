@@ -1,0 +1,28 @@
+.forest-container {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    overflow:hidden;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    
+    
+}
+
+.owl-image{
+    position:absolute;
+    top:22%;
+    width:16%;
+    left:83%;
+    cursor: pointer;
+    
+   
+    
+}
+
+.forest-image{
+    aspect-ratio: 1/1;
+    width: 100%;
+    height: auto;
+        
+}
