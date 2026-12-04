@@ -39,3 +39,20 @@
         
 }
 
+.city-image{
+    position: absolute;
+    width: 50%;
+    height: auto;
+    left: 0%;
+    top: 60%;
+    border: 15px solid;
+}
+
+.factory-image{
+    position: absolute;
+    width: 50%;
+    height: auto;
+    left: 50%;
+    top: 60%;
+    border: 15px solid;
+}

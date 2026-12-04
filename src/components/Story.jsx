@@ -6,6 +6,7 @@ import littering from '../assets/images/littered-forest.png'
 import solution from '../assets/images/solution.jpg'
 import finalImage from '../assets/images/split-world-globe.png'
 import scenes from '../data/scenes'
+import Scenario from './Scenario'
 import Animal from './Animal'
 import animalDetails from '../data/animal-info'
 import { useState } from 'react'
@@ -14,60 +15,78 @@ const images = [forestImage, cityImage, toyFactory, pollution, littering, soluti
 
 const Story = () => {
    
-    const [currentImageIndex,setCurrentImageIndex] = useState(0);
-    const isLastImage = images.length -1 === currentImageIndex;
-    const isFirstImage = currentImageIndex === 0;
+    const [currentSceneIndex,setCurrentSceneIndex] = useState(0)
+  
+    const isLastScene = scenes.length -1 === currentSceneIndex;
+    const isFirstScene = currentSceneIndex === 0;
 
     const[selectedAnimal,setSelectedAnimal]=useState(null)
     
 
     function getAnimalInfo(animalSelected){
-        
-        
-         setSelectedAnimal(animalSelected)
-         
+        setSelectedAnimal(animalSelected)
     }
 
     function closingCard(){
-        
         setSelectedAnimal(null)
     }
-
-
-    function goToNextImage (indexOfImageClicked){
+   
+    function goToNextStory (indexOfStory){
         
-        if (images.length -1 > indexOfImageClicked){
-            setCurrentImageIndex(indexOfImageClicked +1);
+        if (scenes.length -1 > indexOfStory){
+            setCurrentSceneIndex(indexOfStory +1);
         }
     }
-
-    function goToPreviousImage (indexOfImageClicked){
+    
+    function goToPreviousStory (indexOfStory){
         
-        if (indexOfImageClicked > 0){
-            setCurrentImageIndex(indexOfImageClicked -1);
+        if (indexOfStory > 0){
+            setCurrentSceneIndex(indexOfStory -1);
         }
     }
-     
+        
+    //const visibleScene = scenes.slice(0,currentSceneIndex+1);
+    //console.log(visibleScene)
+    
+   // const imageName = visibleScene.map((scenes) => scenes.image);
+
+    //console.log(` here is the scene ${imageName`)
+ 
+
     return (
         
     <div>
         <h1>Our Story Begins!</h1>
         {/*<p>{narrations[currentImageIndex].story}</p>*/}
         <div className = "forest-container" >
-           <img className= "forest-image" src = {images[currentImageIndex]} alt = "Story illustration"/>
+           <img className= "forest-image" src = {scenes[0].image} alt = "Story illustration"/>
+        {currentSceneIndex>=2 && <img className= "city-image" src = {scenes[2].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=3 && <img className= "factory-image" src = {scenes[3].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=4 && <img className= "factory-image" src = {scenes[4].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=5 && <img className= "factory-image" src = {scenes[5].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=6 && <img className= "factory-image" src = {scenes[6].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=7 && <img className= "factory-image" src = {scenes[7].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=8 && <img className= "factory-image" src = {scenes[8].image} alt = "Story illustration"/> }
+        {currentSceneIndex>=9 && <img className= "factory-image" src = {scenes[9].image} alt = "Story illustration"/> }
+
+
+
+
            <img className= "owl-image" src= {animalDetails[0].image} alt = "owl image" onClick={()=> getAnimalInfo( animalDetails[0] )}/>
            <img className= "raccoon-image" src= {animalDetails[1].image} alt = "raccoon image" onClick={()=> getAnimalInfo( animalDetails[1] )}/>
            <img className= "squirrel-image" src= {animalDetails[2].image} alt = "squirrel image" onClick={()=> getAnimalInfo( animalDetails[2] )}/>
            
         </div>   
+           
+           
         {selectedAnimal !== null && <Animal name = {selectedAnimal.name} image = {selectedAnimal.image} description = {selectedAnimal.description} onClose = {closingCard}/>} 
-       
-       
+
+        <button onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
+        <button onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >Next</button>
+     
+        <Scenario story={scenes[currentSceneIndex].story} />
         
-        <button onClick={()=> goToPreviousImage(currentImageIndex)} disabled = {isFirstImage} >Previous</button>
-            
-        <button onClick={()=> goToNextImage(currentImageIndex)} disabled = {isLastImage} >Next</button>
-       
+        
            
     </div>
     
