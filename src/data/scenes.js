@@ -22,7 +22,7 @@ const scenes = [
 
     {
         id:2,
-        story: `Hey {name}! Did you enjoy meeting my friends? I've noticed more and more people visiting our beautiful forest lately! 
+        story: `Hey {name}! Did you enjoy meeting my friends? I'am glad you did! I've noticed more and more people visiting our beautiful forest lately! 
                 They love walking among the trees, breathing the fresh air, and spending time in nature. Some people love our forest so much 
                 that they want to build a city nearby so more families can move here!What do you think? Should we let them build a city? 
                  Click Yes to build the city, or stay here and enjoy our beautiful forest!',`,

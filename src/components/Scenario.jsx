@@ -1,7 +1,7 @@
 const Scenario = (props) => {
             
     return (
-            <div>
+            <div className ="narration">
             <p>{props.story}</p>
             <p>{props.id}</p>
                       

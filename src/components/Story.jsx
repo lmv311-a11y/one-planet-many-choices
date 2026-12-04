@@ -56,35 +56,44 @@ const Story = () => {
     return (
         
     <div>
-        <h1>Our Story Begins!</h1>
-        {/*<p>{narrations[currentImageIndex].story}</p>*/}
-        <div className = "forest-container" >
-           <img className= "forest-image" src = {scenes[0].image} alt = "Story illustration"/>
-        {currentSceneIndex>=2 && <img className= "city-image" src = {scenes[2].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=3 && <img className= "factory-image" src = {scenes[3].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=4 && <img className= "factory-image" src = {scenes[4].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=5 && <img className= "factory-image" src = {scenes[5].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=6 && <img className= "factory-image" src = {scenes[6].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=7 && <img className= "factory-image" src = {scenes[7].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=8 && <img className= "factory-image" src = {scenes[8].image} alt = "Story illustration"/> }
-        {currentSceneIndex>=9 && <img className= "factory-image" src = {scenes[9].image} alt = "Story illustration"/> }
-
-
-
-
-           <img className= "owl-image" src= {animalDetails[0].image} alt = "owl image" onClick={()=> getAnimalInfo( animalDetails[0] )}/>
-           <img className= "raccoon-image" src= {animalDetails[1].image} alt = "raccoon image" onClick={()=> getAnimalInfo( animalDetails[1] )}/>
-           <img className= "squirrel-image" src= {animalDetails[2].image} alt = "squirrel image" onClick={()=> getAnimalInfo( animalDetails[2] )}/>
+       
            
-        </div>   
-           
-           
+        <div className="narration-layout"> 
+            <div className='collage-container'>
+                 <div className = "forest-container" >
+                     <img className= "forest-image" src = {scenes[0].image} alt = "Story illustration"/>
+                    <img className= "owl-image" src= {animalDetails[0].image} alt = "owl image" onClick={()=> getAnimalInfo( animalDetails[0] )}/>
+                    <img className= "raccoon-image" src= {animalDetails[1].image} alt = "raccoon image" onClick={()=> getAnimalInfo( animalDetails[1] )}/>
+                    <img className= "squirrel-image" src= {animalDetails[2].image} alt = "squirrel image" onClick={()=> getAnimalInfo( animalDetails[2] )}/>
+                
+                </div> 
+        
+        
         {selectedAnimal !== null && <Animal name = {selectedAnimal.name} image = {selectedAnimal.image} description = {selectedAnimal.description} onClose = {closingCard}/>} 
+           
+                {currentSceneIndex>=2 && <img className= "city-image" src = {scenes[2].image} alt = "Story illustration"/> }
+                {currentSceneIndex>=3 && <img className= "factory-image" src = {scenes[3].image} alt = "Story illustration"/> }
+            {currentSceneIndex>=4 && <img className= "pollution-image" src = {scenes[4].image} alt = "Story illustration"/> }
+            {currentSceneIndex>=5 && <img className= "littering-image" src = {scenes[5].image} alt = "Story illustration"/> }
+            {currentSceneIndex>=6 && <img className= "littering-image" src = {scenes[6].image} alt = "Story illustration"/> }
+            {currentSceneIndex>=7 && <img className= "planting-image" src = {scenes[7].image} alt = "Story illustration"/> }
+            {currentSceneIndex>=8 && <img className= "earth-image" src = {scenes[8].image} alt = "Story illustration"/> }
+                  </div>
+                     <Scenario  story={scenes[currentSceneIndex].story} />
+              
+        </div>
+
+    
+
+
+           
+           
+           
 
         <button onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
         <button onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >Next</button>
      
-        <Scenario story={scenes[currentSceneIndex].story} />
+       
         
         
            
