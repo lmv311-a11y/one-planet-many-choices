@@ -1,4 +1,4 @@
-import animals from '../data/animal-info'
+
 
 const Animal = (props) => {
             

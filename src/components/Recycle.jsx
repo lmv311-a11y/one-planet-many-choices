@@ -4,7 +4,7 @@ const RecycleWaste = (props) => {
         
             <li>
                
-                <img 
+                <img className="trash"
                         
                 src={props.image} 
                 alt={props.name} 

@@ -127,9 +127,7 @@
     top:10%;
     left:20%;
     color: rgb(6, 6, 6);
-    
    
-    
 }
 .animal-image{
     width: 60%;
@@ -147,4 +145,43 @@
     position:absolute;
     top:1%;
     right:3%
+}
+
+.recycle-container{
+    position: absolute;
+    width:100% ;
+    left:0;
+    top: 20%;
+    z-index: 4;
+}
+
+.first-littering{
+    width: 80%;
+    border: 15px solid
+
+
+}
+.deleteWaste-container{
+    display: flex;
+    gap:30%;
+   
+    
+}
+.trash{
+    position: absolute;
+    width: 10%;
+    top:61%;
+    cursor: pointer;
+    
+   
+}
+
+.planting-image{
+    position:absolute;
+    z-index: 6;
+}
+
+.earth-image{
+    position:absolute;
+    z-index: 7;
 }
