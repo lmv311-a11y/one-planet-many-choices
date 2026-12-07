@@ -24,11 +24,9 @@ const Story = () => {
 
     const[selectedAnimal,setSelectedAnimal]=useState(null)
     
-    const isCitybuilt= currentSceneIndex === 1
-    const changeButtonName = ((isCitybuilt)?"Yes":"Next")
-
-   
     
+    const isYesButton = [1, 2].includes(currentSceneIndex);
+    const changeButtonName = isYesButton ? "Yes" : "Next";
 
 
     function getAnimalInfo(animalSelected){
@@ -165,14 +163,19 @@ const Story = () => {
             
                 </div>
                   
+                <div className='narration-button-container'>
+                  <Scenario  story={scenes[currentSceneIndex].story} />
+                   {isYesButton && <button onClick={()=> goToNextStory(currentSceneIndex)}  disabled = {isLastScene} >{changeButtonName}</button>}
+               
+                </div>  
                   
-                <Scenario  story={scenes[currentSceneIndex].story} />
+                
               
         </div>
        
 
         <button onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
-        <button onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >{changeButtonName}</button>
+        {!isYesButton && <button onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >{changeButtonName}</button>}
      
            
     </div>
