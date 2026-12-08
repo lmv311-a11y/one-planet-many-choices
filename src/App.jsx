@@ -12,13 +12,17 @@ function App() {
   
 
   return (
-    <div id= "body-container">
-      
+    <div >
+      <div className='header-layout'>
       <Header/>
-      <main className="main-content">
+
+         <nav className="main-content">
           <Link to='/'>Home</Link>
           <Link to='/about'>About</Link>
-          
+      </nav> 
+      </div>
+      <main>
+
           <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/story' element= {<Story/>}/>
@@ -28,6 +32,7 @@ function App() {
       </main>
       
       <Footer/>
+
     </div>
   )
 }

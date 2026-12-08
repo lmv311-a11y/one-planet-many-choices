@@ -29,6 +29,8 @@ const Story = () => {
     const changeButtonName = isYesButton ? "Yes" : "Next";
 
 
+        
+
     function getAnimalInfo(animalSelected){
         setSelectedAnimal(animalSelected)
     }
@@ -112,7 +114,7 @@ const Story = () => {
                         {currentSceneIndex >=5 &&(
                             <img
                           
-                                className='first-littering'
+                                className='littering-scene'
                                 src={scenes[5].image}
                                 alt='littering illustration'
                         
@@ -165,18 +167,17 @@ const Story = () => {
                   
                 <div className='narration-button-container'>
                   <Scenario  story={scenes[currentSceneIndex].story} />
-                   {isYesButton && <button onClick={()=> goToNextStory(currentSceneIndex)}  disabled = {isLastScene} >{changeButtonName}</button>}
+                   {isYesButton && <button className='yes-button'onClick={()=> goToNextStory(currentSceneIndex)}  disabled = {isLastScene} >{changeButtonName}</button>}
                
                 </div>  
-                  
-                
+                     
               
         </div>
        
-
-        <button onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
-        {!isYesButton && <button onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >{changeButtonName}</button>}
-     
+        <div className='story-button-container'>
+        <button className='previous-button' onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
+        {!isYesButton && <button className='next-button'onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >{changeButtonName}</button>}
+        </div>
            
     </div>
     

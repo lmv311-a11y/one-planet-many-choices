@@ -4,7 +4,7 @@ const Footer = () => {
     
     return (
         <footer>
-            <div>&copy;{thisYear} One Planet, Many Choices</div>
+            <div className="footer">&copy;{thisYear} One Planet, Many Choices</div>
         </footer>
     )
 }

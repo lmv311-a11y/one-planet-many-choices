@@ -1,7 +1,7 @@
 const Header = () => {
     return(
         <header>
-            <div id= "title">
+            <div id= "title-header">
                 <strong>One Planet, Many Choices</strong>
             </div>
         </header>
