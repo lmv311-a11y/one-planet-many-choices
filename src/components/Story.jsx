@@ -1,16 +1,11 @@
-import forestImage from '../assets/images/main-image.png'
-import cityImage from '../assets/images/city.png'
-import toyFactory from '../assets/images/toy-factory.png'
-import pollution from '../assets/images/pollution-consequences.jpg'
-import littering from '../assets/images/littered-forest.png'
-import solution from '../assets/images/solution.jpg'
-import finalImage from '../assets/images/split-world-globe.png'
+
 import scenes from '../data/scenes'
 import Scenario from './Scenario'
 import Animal from './Animal'
 import animalDetails from '../data/animal-info'
 import wasteImages from '../data/waste-info'
 import RecycleWaste from './Recycle'
+import MyForm from './Feedback'
 import { useState } from 'react'
 
 
@@ -28,9 +23,7 @@ const Story = () => {
     const isYesButton = [1, 2].includes(currentSceneIndex);
     const changeButtonName = isYesButton ? "Yes" : "Next";
 
-
-        
-
+    
     function getAnimalInfo(animalSelected){
         setSelectedAnimal(animalSelected)
     }
@@ -161,24 +154,26 @@ const Story = () => {
                         <img className= "planting-image" src = {scenes[7].image} alt = "Story illustration"/> }
                     {currentSceneIndex>=8 && 
                         <img className= "earth-image" src = {scenes[8].image} alt = "Story illustration"/> }
-       
+
+                      
+                      
             
                 </div>
                   
                 <div className='narration-button-container'>
                   <Scenario  story={scenes[currentSceneIndex].story} />
                    {isYesButton && <button className='yes-button'onClick={()=> goToNextStory(currentSceneIndex)}  disabled = {isLastScene} >{changeButtonName}</button>}
-               
+               {isLastScene && <MyForm/>} 
                 </div>  
-                     
-              
+                    
+             
         </div>
        
         <div className='story-button-container'>
         <button className='previous-button' onClick={()=> goToPreviousStory(currentSceneIndex)} disabled = {isFirstScene} >Previous</button>
         {!isYesButton && <button className='next-button'onClick={()=> goToNextStory(currentSceneIndex)} disabled = {isLastScene} >{changeButtonName}</button>}
         </div>
-           
+          
     </div>
     
     );
