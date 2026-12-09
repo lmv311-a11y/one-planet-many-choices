@@ -161,9 +161,10 @@ const Story = () => {
                 </div>
                   
                 <div className='narration-button-container'>
-                  <Scenario  story={scenes[currentSceneIndex].story} />
+                    {isLastScene && <MyForm/>} 
+                 {!isLastScene && <Scenario  story={scenes[currentSceneIndex].story} />}
                    {isYesButton && <button className='yes-button'onClick={()=> goToNextStory(currentSceneIndex)}  disabled = {isLastScene} >{changeButtonName}</button>}
-               {isLastScene && <MyForm/>} 
+              
                 </div>  
                     
              

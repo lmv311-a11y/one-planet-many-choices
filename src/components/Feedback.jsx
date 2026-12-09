@@ -2,19 +2,19 @@ import { useState } from 'react'
 
 function MyForm(){
         const [feedback,setFeedback] =useState(null)
-        const [feedbackIdea,setFeedbackIdea]=useState(null)
+        const [feedbackIdea,setFeedbackIdea]=useState("")
         
         
         
         
         const handleChange= (event)=>{
             setFeedback(event.target.value)
-            setFeedbackIdea(event.target.value)
+            
         };
 
         const feedbackChanges=(e)=>{
             setFeedbackIdea(e.target.value)
-            setFeedbackIdea(e.target.value)
+            
         }
    
 
@@ -27,8 +27,9 @@ function MyForm(){
 
         <div className='feedback-container'>
         <form onSubmit={handleSubmit}>
-            <h1>Let me know what you thing</h1>
-            <p className='enjoy-question'>Did you enjoy the story about pollution? </p>
+            <h1>This is the end of our adventure!</h1>
+            <h2 style={{color:'#168b89'}}> Let me know what you think!</h2>
+            <p style={{color:'#202222'}}>Did you enjoy the story about pollution? </p>
             <label >
                 <input
                 type = "radio"
@@ -52,7 +53,7 @@ function MyForm(){
                 Not really
             </label>
 
-            <p className='feedbackIdea'>What else can we do to help our planet?</p>
+            <p style={{color:'#202222'}}>What else can we do to help our planet?</p>
             <label htmlFor='feedback'>
             <textarea
             className='textarea'

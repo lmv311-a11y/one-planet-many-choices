@@ -59,18 +59,23 @@
 
 .story-button-container{
     display: flex;
-    gap: 20em;
+    justify-content:space-between ;
+    align-items: center;
     font-weight: 600;
-    padding: 18px 45px;
+    padding: 18px 25px;
     font-size: 1.5rem;
     border-radius: 50px;
+    outline:3px solid blue;
+    margin-top: 5%;
+    gap: 10px;
 }
 .previous-button{
     background-color: #e0f2f1;
     color: #167b8b;
     border: 2px solid #168b89;
     border-radius: 40%;
-    padding: 5px;
+    padding:10px 11px 10px 11px;
+    align-items: center;
     
         
 }
@@ -80,8 +85,9 @@
     color: white;
     border: 2px solid #000404;
     border-radius: 40%;
-    padding: 10px;
-    width: 4%;
+    padding:10px 11px 10px 11px;
+    width: 74px;
+    
     
 }
 .yes-button{
@@ -89,8 +95,9 @@
     color: white;
     border: 3px solid #c433c7; 
     border-radius: 35%;
-    padding: 8px;
-    width: 6%;
+    padding: 10px;
+    width: 10%;
+    outline:3px solid blue;
 }
 .name-request{
     color: rgb(221, 87, 131);
@@ -177,11 +184,19 @@
     top:22%;
     width:16%;
     left:83%;
-    cursor: pointer;    
+    cursor: pointer;  
+    animation: fidget 1.4s infinite ease-in-out;  
  
 }
+
+
 .owl-image:hover{
-    transform: scale(1.60);
+ transform:scale(1.60)
+}
+
+@keyframes fidget {
+    0%,100%{transform:tanslateY(0px);}
+    50% {transform: translateY(-6px);}
 }
 
 .raccoon-image{
@@ -189,7 +204,10 @@
     top:24%;
     width: 15%;
     left: 52%;
-    cursor:pointer
+    cursor:pointer;
+    animation: fidget 1.4s infinite ease-in-out;  
+ 
+
 }
 .raccoon-image:hover{
  transform:scale(1.60)
@@ -200,7 +218,8 @@
      top:40%;
     width: 15%;
     left: 10%;
-    cursor:pointer
+    cursor:pointer;
+    animation: fidget 1.4s infinite ease-in-out;
 }
 
 .squirrel-image:hover{
@@ -263,7 +282,7 @@
 .narration{
     border: 2px solid;
     padding: 3%;
-    width: 40%;
+    width: 100%;
     font-size: xx-large;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     color: rgb(87, 44, 7);
@@ -353,7 +372,7 @@
 
 .narration-button-container{
     position: relative;
-    flex:1 ;
+   
     width:100%;
     z-index:10;
     outline:3px solid green;
@@ -377,9 +396,10 @@
 
 .feedback-container{
     margin-top: 15%;
-    border: 2px solid #167b8b;
-    padding: 2%;
-    width: 40%;
+    border: 5px solid #167b8b;
+    padding: 5%;
+    width: 100%;
+    box-sizing: border-box;
     background-color: rgba(215, 223, 250, 0.639);
     font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
     color:rgb(218, 87, 230);
@@ -401,4 +421,34 @@
     border-radius: 12%;
     width: 90%;
     padding: 4%;
+    
+}
+
+@media(max-width:1024px){
+    .narration-layout{
+        flex-direction: column;
+    }
+
+
+@media (max-width:1024px) {
+    .narration-button-container{
+        width: 100%;
+        max-width: 600px;
+    }
+}}
+
+@media (max-width:600px){
+    .narration-layout{
+        flex-direction: column;
+    }
+}
+
+@media (max-width:600px) {
+    .story-button-container{
+        width: 100%;
+        box-sizing: border-box;
+        gap: 10px;
+        
+   
+}
 }

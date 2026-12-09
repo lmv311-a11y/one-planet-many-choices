@@ -16,7 +16,9 @@ const scenes = [
                 bunny 🐰🌳. I live in this beautiful forest with my family and lots of wonderful animal friends.We love playing,
                 exploring, and enjoying everything our forest has to offer! Would you like to meet my friends? I can't wait to
                 introduce you to everyone!come along, let's explore!`,
-        image: forestImage
+        image: forestImage,
+        classname: "city-image",
+        alt: "Story illustration"
          
     },
 
@@ -26,7 +28,9 @@ const scenes = [
                 They love walking among the trees, breathing the fresh air, and spending time in nature. Some people love our forest so much 
                 that they want to build a city nearby so more families can move here!What do you think? Should we let them build a city? 
                  Click Yes to build the city, or stay here and enjoy our beautiful forest!',`,
-        image: forestImage
+        image: forestImage,
+        classname: "city-image",
+        alt: "Story illustration"
     },
 
     {   
@@ -80,7 +84,7 @@ const scenes = [
 
      {   
         id:9,
-        story:"One Planet, Many Choices",
+        story:"",
         image:planet
     },
     
