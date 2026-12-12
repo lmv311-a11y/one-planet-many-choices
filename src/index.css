@@ -1,0 +1,12 @@
+
+body {
+        margin: 0;
+         background-color:#fff9f3; 
+         cursor: auto;
+}
+
+:root{
+    --font-header:'Nunito', Verdana, sans-serif;
+    --font-interactive:'Fredoka', sans-serif;;
+    --font-story:'Baloo 2', cursive;
+}
