@@ -3,6 +3,8 @@ import { useState } from "react";
 function MyForm() {
   const [feedback, setFeedback] = useState(null);
   const [feedbackIdea, setFeedbackIdea] = useState("");
+  const [isSubmitted,setIsSubmitted] =useState(false)
+
 
   const handleChange = (event) => {
     setFeedback(event.target.value);
@@ -14,7 +16,7 @@ function MyForm() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    alert(`Thank you for your feedback`);
+    setIsSubmitted(true);
   };
 
   return (
@@ -72,6 +74,7 @@ function MyForm() {
           
           submit
         </button>
+        {isSubmitted &&( <p>Thank you for your feedback</p>)}
       </form>
     </div>
   );
