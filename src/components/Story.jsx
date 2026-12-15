@@ -36,8 +36,7 @@ const Story = () => {
     }
   }
 
-
- // used filter to remove the trash items form the list  
+  // used filter to remove the trash items form the list
   function handleDelete(idToDelete) {
     const updateWasteList = wasteList.filter(
       (waste) => waste.id !== idToDelete,
@@ -103,7 +102,7 @@ const Story = () => {
             )}
             c
           </div>
-            {/* Display the seleted animal's information card when clicked and pass the details as props */}
+          {/* Display the seleted animal's information card when clicked and pass the details as props */}
           {selectedAnimal !== null && (
             <Animal
               name={selectedAnimal.name}
